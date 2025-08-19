@@ -157,7 +157,6 @@ const spring = { type: "spring", stiffness: 120, damping: 18, mass: 0.7 } as con
 export default function Home() {
   const [subcategory, setSubcategory] = useState<string>("Todos");
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<"popular" | "asc" | "desc">("popular");
   const [type, setType] = useState<"todos" | "automacao" | "servico" | "pacote">(
     "todos"
   );
@@ -177,10 +176,6 @@ export default function Home() {
           p.tags?.some((t) => t.toLowerCase().includes(q))
       );
     }
-
-    if (sort === "asc") list.sort((a, b) => a.price - b.price);
-    if (sort === "desc") list.sort((a, b) => b.price - a.price);
-    if (sort === "popular") list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
 
     return list;
   };
@@ -254,19 +249,7 @@ export default function Home() {
             </label>
           </div>
 
-          {/* Sort */}
-          <div className="flex items-center gap-2 text-sm">
-            <label className="text-white/60">Ordenar:</label>
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value as any)}
-              className="rounded-xl bg-white/5 border border-white/10 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500"
-            >
-              <option value="popular">Mais populares</option>
-              <option value="asc">Preço: menor → maior</option>
-              <option value="desc">Preço: maior → menor</option>
-            </select>
-          </div>
+          
         </div>
 
         {/* Subcategorias + Tipos */}
